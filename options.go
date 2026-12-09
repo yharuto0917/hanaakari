@@ -150,6 +150,9 @@ func WithTools(tools ...Tool) Option {
 			if t == nil {
 				return fmt.Errorf("%w: tool at index %d is nil", ErrInvalidOption, i)
 			}
+			if err := validateTool(t); err != nil {
+				return fmt.Errorf("tool at index %d: %w", i, err)
+			}
 		}
 		s.tools = append(s.tools, copied...)
 		return nil
@@ -192,6 +195,10 @@ func resolveConfig(opts ...Option) (sessionConfig, error) {
 		if err := opt(&state); err != nil {
 			return sessionConfig{}, err
 		}
+	}
+
+	if err := validateRegisteredTools(state.tools); err != nil {
+		return sessionConfig{}, err
 	}
 
 	if presetRequiresWorkDir(state.preset) && strings.TrimSpace(state.workDir) == "" {

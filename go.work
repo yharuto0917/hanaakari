@@ -4,3 +4,5 @@ use (
 	.
 	./cli
 )
+
+replace github.com/yharuto0917/hanaakari v0.0.0 => .
